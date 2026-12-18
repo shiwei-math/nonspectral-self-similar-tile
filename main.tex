@@ -43,11 +43,12 @@ We construct a planar self-similar tile of area $120\,000$ with dilation
 $1200 I_2$ and $1200^2$ integral digits. It tiles periodically, admits
 a positive-definite weak tiling and has an exponential Riesz basis.
 No set of real frequencies gives an orthogonal exponential basis.
-The construction works in every dimension at least two. We start
-with Tao Zhang's finite tile and delay one summand of a complete
-residue system by one digit. The resulting fundamental domain has
-nonvanishing Fourier transform throughout the difference set of a
-unit cube. This permits a comparison with a finite character sum
+The construction works in every dimension at least two. Starting from
+Tao Zhang's finite tile, we form a complete residue system whose
+attractor $U$ is a fundamental domain for $\Z^2$. The Fourier transform
+of its indicator has no zeros in $(-1,1)^2$, the difference set of
+$[0,1)^2$. Delaying one summand by one digit gives a union of translates
+of $U$. This permits a comparison with a finite character sum
 even for irrational frequencies. More generally, in dimension $d$,
 spectrality of all critical integral tiles with positive integer scalar
 dilation is equivalent to spectrality of all tiles of finite abelian
@@ -145,8 +146,8 @@ Theorem~\ref{thm:example} are independent of that existence theorem.
 The proof uses two different finite sets of digits. The first gives
 a fundamental domain $U$ for $\Z^d$. Moving one summand up by one
 power of $N$ gives the second set, whose attractor is a finite union
-of translates of $U$. In a single unit cube of frequencies, the
-Fourier transform of $U$ contributes no zeros to orthogonality.
+of translates of $U$. On differences of frequencies in any translate
+of $[0,1)^d$, the Fourier transform of $\ind_U$ has no zeros.
 We use a quantitative estimate on part of the character group to
 choose the specific dilation in Theorem~\ref{thm:example}.
 
@@ -903,6 +904,12 @@ It checks a spectrum of $E$ and the finite weak tiling identities
 on $720$ and $1200^2$ sites. Two further tests use a five-layer
 extension of $\Z_4$ and a grid of order $12$. The arguments for infinite products and
 arbitrary real spectra are given in the text.
+
+\section*{Use of generative AI}
+Generative language models assisted in developing and checking the
+mathematical arguments, editing this manuscript and preparing the
+finite verification code. The author takes responsibility for the
+statements, proofs, references and code.
 
 \begin{thebibliography}{99}
 

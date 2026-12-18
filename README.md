@@ -89,3 +89,5 @@ run `sha256sum -c SHA256SUMS.txt` before recompiling. A newly built
 PDF can have a different timestamp.
 
 The manuscript and code are distributed under the [MIT License](LICENSE).
+
+Generative language models assisted in developing and checking the mathematical arguments, editing this manuscript and preparing the finite verification code. The author takes responsibility for the statements, proofs, references and code.
