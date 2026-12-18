@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these results or certificates."
+title: "A nonspectral critical self-similar tile in every dimension at least two and finite-group spectral transfer"
+type: software
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+authors:
+  - given-names: Shiwei
+    family-names: Chen
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+keywords:
+  - self-similar tiles
+  - finite abelian groups
+  - spectral sets
+  - exponential Riesz bases
+  - positive-definite weak tilings
+preferred-citation:
+  type: unpublished
+  title: "A nonspectral critical self-similar tile in every dimension at least two and finite-group spectral transfer"
+  authors:
+    - given-names: Shiwei
+      family-names: Chen
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  date-released: "2026-12-18"
+  version: "1.0.0"
+  notes: "Manuscript dated December 18, 2026."
