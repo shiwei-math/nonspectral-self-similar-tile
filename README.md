@@ -35,8 +35,9 @@ for all sufficiently large admissible dilations. Lemma 6.2 proves the
 other direction for bounded sets with the periodic complement in (1.2).
 The extension to all real self-affine tiles uses Theorem 1.1 of
 Shiwei Chen, *Level-one periodicity of real self-affine tiles in all
-dimensions* (companion manuscript, 2026), for the existence of this
-complement.
+dimensions* (December 18, 2026,
+[doi:10.5281/zenodo.25377294](https://doi.org/10.5281/zenodo.25377294)),
+for the existence of this complement.
 
 **Remark 6.3 (dimension one).** Subject to the recently announced
 preprints [Li et al., Corollary 1.2](https://arxiv.org/pdf/2609.14026#page=2)
