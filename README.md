@@ -38,13 +38,13 @@ Shiwei Chen, *Level-one periodicity of real self-affine tiles in all
 dimensions* (companion manuscript, 2026), for the existence of this
 complement.
 
-**Corollary 6.3 (dimension one).** The cyclic implication is an external
-input. See [Li et al., Corollary 1.2](https://arxiv.org/pdf/2609.14026#page=2),
-[Prajapati, Theorem 1](https://arxiv.org/pdf/2609.22280#page=1) for
-the cyclotomic condition, and
+**Remark 6.3 (dimension one).** Subject to the recently announced
+preprints [Li et al., Corollary 1.2](https://arxiv.org/pdf/2609.14026#page=2)
+and [Prajapati, Theorem 1](https://arxiv.org/pdf/2609.22280#page=1)
+(using the earlier equivalences of
 [Dutkay and Lai, Theorem 1.3(i)](https://arxiv.org/pdf/1301.0814#page=3)
-for the earlier equivalences. The corollary applies these results to
-critical real self-affine tiles on the line.
+and periodicity on $\mathbb R$ from Lagarias and Wang, *Invent. Math.* 1996),
+every critical real self-affine tile on the line is spectral.
 
 ## Reproduce the finite checks
 
@@ -59,9 +59,9 @@ python -B verify_certificates.py
 | Group | Checks |
 | --- | --- |
 | `SEED` | Six quotient fibers, three 144-site factorizations, the 720-site tiling, the Chinese remainder map and all dual pairings |
-| `GAP` | Three mask-zero predicates, 144 restricted character sums, minimum nonzero squared modulus 144, class sizes and the parity contradiction |
+| `GAP` | Three mask-zero predicates, 144 restricted character sums, minimum nonzero squared modulus 144, exhaustive backtracking confirming zero 12-character common spectra (Lemma 2.1), and the parity contradiction |
 | `WINDOW` | All 1,440,000 auxiliary residues and digit decodings, 12 actual digit residues, 120,000 Vandermonde nodes, the volume and phase bounds, 2,000 bins, selections of 60 and 12 frequencies, and the strict error bound below 11 |
-| `WEAK` | A 12-character spectrum of the complement, autocorrelations, mass and off-diagonal tests, and convolution at 720 and 1,440,000 sites |
+| `WEAK` | Autocorrelation kernel $h = \mathbf{1}_E * \mathbf{1}_{-E}/12$, mass and off-diagonal tests, and finite positive-definite weak tiling convolution at 720 and 1,440,000 sites |
 | `TRANSFER` | A common spectrum from a five-layer extension of the order-four group and the two directions of the grid construction at modulus 12 |
 
 A successful run prints the five groups after all assertions and exits

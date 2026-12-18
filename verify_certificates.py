@@ -21,7 +21,7 @@ EXPECTED = {
     },
     "GAP": {
         "grid_masks": 144, "zero_masks": 105, "min_square": 144,
-        "forbidden_triples": 0, "parity_solutions": 0,
+        "common_spectra": 0, "forbidden_triples": 0, "parity_solutions": 0,
     },
     "WINDOW": {
         "N": 1200, "k": (20, 100), "bins": 2000, "area": 120000,
@@ -31,7 +31,7 @@ EXPECTED = {
         "pi_coefficient": Fraction(7, 2), "strict_bound": Fraction(11), "gap": 12,
     },
     "WEAK": {
-        "E_spectrum": 12, "numerator_at_zero": 12, "total_numerator": 144,
+        "numerator_at_zero": 12, "total_numerator": 144,
         "support_sizes": (81, 113), "sites": (720, 1440000),
         "convolution_numerator": 12,
     },
@@ -168,6 +168,43 @@ def check_gap(F, shapes):
     minimum = min(value for value in squares if value)
     assert minimum == 144
 
+    # Exhaustive backtracking verification of Lemma 2.1: no 12-character set
+    # containing (0, 0) has all nonzero differences in the 105 common zeros.
+    common_zeros = {
+        (u, v) for u, v in product(range(12), repeat=2)
+        if u != 0 and u != v and (u % 4 == 2 or v % 2 == 1 or (u + v) % 3 != 0)
+    }
+    assert len(common_zeros) == squares[0] == 105
+    pts = [(u, v) for u in range(12) for v in range(12)]
+    idx_of = {p: i for i, p in enumerate(pts)}
+    adj = [0] * 144
+    for i, (u1, v1) in enumerate(pts):
+        mask = 0
+        for j, (u2, v2) in enumerate(pts):
+            if ((u1 - u2) % 12, (v1 - v2) % 12) in common_zeros:
+                mask |= 1 << j
+        adj[i] = mask
+
+    def has_clique(cand_mask, need):
+        if need == 0:
+            return True
+        if cand_mask.bit_count() < need:
+            return False
+        m = cand_mask
+        while m:
+            lsb = m & -m
+            v = lsb.bit_length() - 1
+            m ^= lsb
+            cand_mask ^= lsb
+            if has_clique(cand_mask & adj[v], need - 1):
+                return True
+            if cand_mask.bit_count() < need:
+                return False
+        return False
+
+    common_spectra = 1 if has_clique(adj[idx_of[(0, 0)]], 11) else 0
+    assert common_spectra == 0
+
     triples = [(x, y, z) for x, y, z in product(range(4), repeat=3)
                if all((a - b) % 4 == 2 for a, b in ((x, y), (x, z), (y, z)))]
     parity = [(a, b) for a, b in product(range(4), repeat=2)
@@ -175,8 +212,8 @@ def check_gap(F, shapes):
     assert not triples and not parity
     return {
         "grid_masks": sum(squares.values()), "zero_masks": squares[0],
-        "min_square": minimum, "forbidden_triples": len(triples),
-        "parity_solutions": len(parity),
+        "min_square": minimum, "common_spectra": common_spectra,
+        "forbidden_triples": len(triples), "parity_solutions": len(parity),
     }
 
 
@@ -279,9 +316,6 @@ def difference_counts(E, m, n):
 
 
 def check_weak(F, E, FN, N):
-    # The twelve characters (0,v) restrict to an orthogonal basis of E.
-    assert {y for _, y in E} == set(range(12))
-    assert all(mask12(v * y for _, y in E) == ZERO for v in range(1, 12))
     h = difference_counts(E, 60, 12)
     counts = Counter()
     for x, y in F:
@@ -302,8 +336,8 @@ def check_weak(F, E, FN, N):
     assert full.count(hN[0, 0]) == N**2
     assert all(full[x * N + y] == hN[0, 0] for x, y in FN)
     return {
-        "E_spectrum": len(E), "numerator_at_zero": h[0, 0],
-        "total_numerator": sum(h.values()), "support_sizes": (len(h), len(hN)),
+        "numerator_at_zero": h[0, 0], "total_numerator": sum(h.values()),
+        "support_sizes": (len(h), len(hN)),
         "sites": (len(counts), len(full)), "convolution_numerator": full[0],
     }
 
