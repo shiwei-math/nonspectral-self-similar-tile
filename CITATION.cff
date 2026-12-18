@@ -30,3 +30,5 @@ preferred-citation:
   date-released: "2026-12-18"
   version: "1.0.0"
   notes: "Manuscript dated December 18, 2026."
+doi: "10.5281/zenodo.25377333"
+repository-code: "https://github.com/shiwei-math/nonspectral-self-similar-tile"

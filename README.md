@@ -1,5 +1,9 @@
 # A nonspectral critical self-similar tile in every dimension at least two and finite-group spectral transfer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25377333.svg)](https://doi.org/10.5281/zenodo.25377333)
+
+- **Archival Zenodo DOI:** [10.5281/zenodo.25377333](https://doi.org/10.5281/zenodo.25377333)
+
 **Shiwei Chen** · Nanjing Tech University, Nanjing 211816, China
 
 [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X) · [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn)
